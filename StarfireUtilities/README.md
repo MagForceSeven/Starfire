@@ -86,6 +86,13 @@ _ActorSingletonAccessor.h/cpp_
 
 A utility structure that can be used to add `GetSingleton` static functions to `AActor` types that function as world singletons.
 
+### Branched Developer Settings
+_BranchedDeveloperSettings.h/cpp_
+
+An alternative developer settings base class that adds support for specifying config values specific to certain branches. This way you can set/test config without changing branches and modify the behavior of systems once the ini changes are merged.
+
+Examples and additional descriptions are available
+
 ### Self Registering Exec Helper
 _ExecSF.h/hpp/cpp_
 
