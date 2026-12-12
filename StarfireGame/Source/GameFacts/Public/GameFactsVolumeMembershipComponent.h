@@ -7,7 +7,7 @@
 #include "GameFactsVolumeMembershipComponent.generated.h"
 
 // A component that tracks inclusion in GameFactProviderVolumes and includes facts from those volumes in the facts for the owning actor
-UCLASS( BlueprintType, NotBlueprintable, meta = (BlueprintSpawnableComponent) )
+UCLASS( BlueprintType, NotBlueprintable )
 class GAMEFACTS_API UGameFactsVolumeMembershipComponent final : public UActorComponent, public IGameFactsProvider
 {
 	GENERATED_BODY( )
