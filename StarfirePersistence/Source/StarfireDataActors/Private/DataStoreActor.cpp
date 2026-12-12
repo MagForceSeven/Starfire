@@ -26,9 +26,9 @@ void ADataStoreActor::PostRegisterAllComponents( )
 	if (const auto DataStore = UPersistentDataStore::GetSubsystem( this ))
 		DataStore->AddDataStoreActor( this, PersistenceComponent->GetGuid( ) );
 
-	PersistenceComponent->OnPreSerialize.AddDynamic( this, &ADataStoreActor::OnPreSerialize );
-	PersistenceComponent->OnPostDeserialize.AddDynamic( this, &ADataStoreActor::OnPostDeserialize );
-	PersistenceComponent->OnPostArchive.AddDynamic( this, &ADataStoreActor::OnPostArchive );
+	PersistenceComponent->OnPreSerialize.AddUniqueDynamic( this, &ADataStoreActor::OnPreSerialize );
+	PersistenceComponent->OnPostDeserialize.AddUniqueDynamic( this, &ADataStoreActor::OnPostDeserialize );
+	PersistenceComponent->OnPostArchive.AddUniqueDynamic( this, &ADataStoreActor::OnPostArchive );
 }
 
 void ADataStoreActor::BeginPlay( )
