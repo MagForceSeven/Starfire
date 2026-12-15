@@ -56,6 +56,12 @@ namespace SFstd
 	
 	template < class type_t >
 	concept is_mutable_pointer = std::is_pointer_v< type_t > && void_pointer_compatible< type_t >;
+	
+	template < class type_t >
+	concept is_complete_type = requires { sizeof( type_t ); };
+
+	template < class type_t >
+	concept is_incomplete_type = !is_complete_type< type_t >;
 }
 
 // Utility concept for restricting template parameters

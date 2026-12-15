@@ -106,6 +106,15 @@ void AMessengerCompileTests::BeginPlay( )
 	Router->HasStatefulMessage< FBroadcastTest_Stateful >( );
 	Router->HasStatefulMessage< FBroadcastTest_Context_Stateful >( this );
 
+#if SFM_CHECK_ERRORS
+	Router->ClearStatefulMessage< FMessageTest_Incomplete >( );
+	Router->HasStatefulMessage< FMessageTest_Incomplete >( );
+	Router->Broadcast< FMessageTest_Incomplete >( );
+	Router->Broadcast< FMessageTest_Incomplete >( this );
+	Router->Broadcast< FMessageTest_Incomplete >( 42, 3.14f );
+	Router->Broadcast< FMessageTest_Incomplete >( this, 42, 3.14f );
+#endif
+
 	FBroadcastTest_Mixed Test = FBroadcastTest_Mixed( FString( ) );
 	Router->Broadcast< FBroadcastTest_Mixed >( Test );
 	//FBroadcastTest_Mixed Test2 = { .j = 42, .f = 3.14f };
@@ -763,6 +772,52 @@ void AMessengerCompileTests::BeginPlay( )
 	Router->StartListeningForMessage< FStatefulTest_NoContext_C >( this, &AMessengerCompileTests::NC_Stateful_ConstHandlerC_H_Wrong );
 	Router->StartListeningForMessage< FStatefulTest_NoContext_C >( [ ]( const TConstStructView< FStatefulTest_NoContext_C >&, int ) -> void { } );
 	Router->StartListeningForMessage< FStatefulTest_NoContext_C >( this, [ ]( const TConstStructView< FStatefulTest_NoContext_C >&, int ) -> void { } );
+#endif
+	
+#if SFM_CHECK_ERRORS
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::Handler_Incomplete_Context );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( &AMessengerCompileTests::StaticHandler_Incomplete );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::StaticHandler_Incomplete );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::NoContextHandler_Incomplete );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( &AMessengerCompileTests::StaticNoContextHandler_Incomplete );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::StaticNoContextHandler_Incomplete );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::Handler_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( &AMessengerCompileTests::StaticHandler_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::StaticHandler_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::HandlerNoContext_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( &AMessengerCompileTests::StaticHandlerNoContext_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::StaticHandlerNoContext_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( [ ]( const FMessageTest_Incomplete&, AMessengerCompileTests* ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, [ ]( const FMessageTest_Incomplete&, AMessengerCompileTests* ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( [ ]( const TConstStructView< FMessageTest_Incomplete >&, AMessengerCompileTests* ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, [ ]( const TConstStructView< FMessageTest_Incomplete >&, AMessengerCompileTests* ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( [ ]( const FMessageTest_Incomplete& ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, [ ]( const FMessageTest_Incomplete& ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( [ ]( const TConstStructView< FMessageTest_Incomplete >& ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, [ ]( const TConstStructView< FMessageTest_Incomplete >& ) -> void { } );
+
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::Stateful_Handler_Incomplete_Context );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( &AMessengerCompileTests::Stateful_StaticHandler_Incomplete );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::Stateful_StaticHandler_Incomplete );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::Stateful_NoContextHandler_Incomplete );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( &AMessengerCompileTests::Stateful_StaticNoContextHandler_Incomplete );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::Stateful_StaticNoContextHandler_Incomplete );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::Stateful_Handler_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( &AMessengerCompileTests::Stateful_StaticHandler_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::Stateful_StaticHandler_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::Stateful_HandlerNoContext_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( &AMessengerCompileTests::Stateful_StaticHandlerNoContext_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, &AMessengerCompileTests::Stateful_StaticHandlerNoContext_Incomplete_H );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( [ ]( const FMessageTest_Incomplete&, AMessengerCompileTests*, EStatefulMessageEvent ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, [ ]( const FMessageTest_Incomplete&, AMessengerCompileTests*, EStatefulMessageEvent ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( [ ]( const TConstStructView< FMessageTest_Incomplete >&, AMessengerCompileTests*, EStatefulMessageEvent ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, [ ]( const TConstStructView< FMessageTest_Incomplete >&, AMessengerCompileTests*, EStatefulMessageEvent ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( [ ]( const FMessageTest_Incomplete&, EStatefulMessageEvent ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, [ ]( const FMessageTest_Incomplete&, EStatefulMessageEvent ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( [ ]( const TConstStructView< FMessageTest_Incomplete >&, EStatefulMessageEvent ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, [ ]( const TConstStructView< FMessageTest_Incomplete >&, EStatefulMessageEvent ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( [ ]( const TConstStructView< FMessageTest_Incomplete >&, EStatefulMessageEvent, UObject* ) -> void { } );
+	Router->StartListeningForMessage< FMessageTest_Incomplete >( this, [ ]( const TConstStructView< FMessageTest_Incomplete >&, EStatefulMessageEvent, UObject* ) -> void { } );
 #endif
 }
 

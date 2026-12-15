@@ -25,6 +25,8 @@ struct FStatefulTest_NoContext_C;
 struct FMessageTest_Cast_Base_NoContext;
 struct FStatefulMessageTest_Cast_Base_NoContext;
 
+struct FMessageTest_Incomplete;
+
 enum class EStatefulMessageEvent : uint8;
 
 //
@@ -196,6 +198,24 @@ public:
 	void CastConstContext_Immediate( const TConstStructView< FMessageTest_Cast_Base_NoContext >&, const UObject* );
 	void CastContext_Stateful( const TConstStructView< FStatefulMessageTest_Cast_Base_NoContext >&, EStatefulMessageEvent, UObject* );
 	void CastConstContext_Stateful( const TConstStructView< FStatefulMessageTest_Cast_Base_NoContext >&, EStatefulMessageEvent, const UObject* );
+
+	void Handler_Incomplete_Context( const FMessageTest_Incomplete&, AMessengerCompileTests* ) { }
+	static void StaticHandler_Incomplete( const FMessageTest_Incomplete&, AMessengerCompileTests* ) { }
+	void NoContextHandler_Incomplete( const FMessageTest_Incomplete& ) { }
+	static void StaticNoContextHandler_Incomplete( const FMessageTest_Incomplete& ) { }
+	void Handler_Incomplete_H( const TConstStructView< FMessageTest_Incomplete >&, AMessengerCompileTests* ) { }
+	static void StaticHandler_Incomplete_H( const TConstStructView< FMessageTest_Incomplete >&, AMessengerCompileTests* ) { }
+	void HandlerNoContext_Incomplete_H( const TConstStructView< FMessageTest_Incomplete >& ) { }
+	static void StaticHandlerNoContext_Incomplete_H( const TConstStructView< FMessageTest_Incomplete >& ) { }
+	
+	void Stateful_Handler_Incomplete_Context( const FMessageTest_Incomplete&, AMessengerCompileTests*, EStatefulMessageEvent ) { }
+	static void Stateful_StaticHandler_Incomplete( const FMessageTest_Incomplete&, AMessengerCompileTests*, EStatefulMessageEvent ) { }
+	void Stateful_NoContextHandler_Incomplete( const FMessageTest_Incomplete& ) { }
+	static void Stateful_StaticNoContextHandler_Incomplete( const FMessageTest_Incomplete& ) { }
+	void Stateful_Handler_Incomplete_H( const TConstStructView< FMessageTest_Incomplete >&, AMessengerCompileTests*, EStatefulMessageEvent ) { }
+	static void Stateful_StaticHandler_Incomplete_H( const TConstStructView< FMessageTest_Incomplete >&, AMessengerCompileTests*, EStatefulMessageEvent ) { }
+	void Stateful_HandlerNoContext_Incomplete_H( const TConstStructView< FMessageTest_Incomplete >& ) { }
+	static void Stateful_StaticHandlerNoContext_Incomplete_H( const TConstStructView< FMessageTest_Incomplete >& ) { }
 };
 
 //

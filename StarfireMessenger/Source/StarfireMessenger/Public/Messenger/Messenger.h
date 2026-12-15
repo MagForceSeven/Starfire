@@ -371,6 +371,22 @@ public:
 		requires SFstd::is_mutable_pointer< typename other_type_t::ContextType* > && SFstd::derived_from< type_t, other_type_t >
 	FMessageListenerHandle StartListeningForMessage( const owner_t *Owner, void (owner_t::* Callback)( const TConstStructView< other_type_t >&, const typename other_type_t::ContextType*, EStatefulMessageEvent ) const, typename type_t::ContextType *ContextFilter = nullptr );
 
+	template < class type_t, class ... args_t >
+		requires SFstd::is_incomplete_type< type_t >
+	FMessageListenerHandle StartListeningForMessage( args_t && ... args );
+
+	template < class type_t, class ... args_t >
+		requires SFstd::is_incomplete_type< type_t >
+	void ClearStatefulMessage( args_t && ... args );
+
+	template < class type_t, class ... args_t >
+		requires SFstd::is_incomplete_type< type_t >
+	bool HasStatefulMessage( args_t && ... args ) const;
+
+	template < class type_t, class ... args_t >
+		requires SFstd::is_incomplete_type< type_t >
+	void Broadcast( args_t && ... args );
+
 	// Subsystem API
 	void Deinitialize( ) override;
 	bool ShouldCreateSubsystem( UObject *Outer ) const override;

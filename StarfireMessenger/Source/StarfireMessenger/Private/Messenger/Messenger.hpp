@@ -1018,3 +1018,34 @@ bool UStarfireMessenger::HasStatefulMessage( typename type_t::ContextType *Conte
 	const auto MessageType = type_t::StaticStruct( );
 	return HasStatefulMessage( true, MessageType, Context );
 }
+
+//----------------------------------------------------------------------------------------------------------------------------------------------------
+template < class type_t, class ... args_t >
+	requires SFstd::is_incomplete_type< type_t >
+FMessageListenerHandle UStarfireMessenger::StartListeningForMessage( args_t && ... args )
+{
+	static_assert( false, "Listening for incomplete message type. Missing include?" );
+	return { };
+}
+
+template < class type_t, class ... args_t >
+	requires SFstd::is_incomplete_type< type_t >
+void UStarfireMessenger::ClearStatefulMessage( args_t && ... args )
+{
+	static_assert( false, "Clearing statefulness for incomplete message type. Missing include?" );
+}
+
+template < class type_t, class ... args_t >
+	requires SFstd::is_incomplete_type< type_t >
+bool UStarfireMessenger::HasStatefulMessage( args_t && ... args ) const
+{
+	static_assert( false, "Checking statefulness for incomplete message type. Missing include?" );
+	return false;
+}
+
+template < class type_t, class ... args_t >
+	requires SFstd::is_incomplete_type< type_t >
+void UStarfireMessenger::Broadcast( args_t && ... args )
+{
+	static_assert( false, "Broadcasting incomplete message type. Missing include?" );
+}
